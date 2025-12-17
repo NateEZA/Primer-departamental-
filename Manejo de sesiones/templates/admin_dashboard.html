@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Protegido</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <header class="dashboard-header">
+        <h2>Bienvenido, {{ username }} (Acceso Protegido)</h2>
+        <nav>
+            <a href="{{ url_for('logout') }}" class="nav-button logout">Cerrar Sesión</a>
+        </nav>
+    </header>
+    
+    <main class="dashboard-content">
+        <h3>Vista de Administración Segura</h3>
+        <p>Solo puedes ver este contenido si tienes un token de sesión válido en las cookies.</p>
+        <p>El token está verificado contra la base de datos.</p>
+    </main>
+</body>
+</html>

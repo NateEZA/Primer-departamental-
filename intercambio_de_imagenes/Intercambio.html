@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería y Calificación de Productos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Estilos de la Galería */
+        .seccion-galeria {
+            margin-bottom: 40px;
+        }
+        .galeria-principal {
+            width: 500px;
+            height: auto;
+            border: 2px solid #ddd;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .galeria-miniaturas {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .miniatura {
+            width: 100px;
+            height: auto;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border 0.3s;
+        }
+        .miniatura:hover {
+            border-color: #007BFF;
+        }
+
+        /* Estilos de la Calificación */
+        .seccion-calificacion {
+            margin-top: 40px;
+        }
+        .estrellas {
+            display: flex;
+            gap: 5px;
+        }
+        .estrella {
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+        }
+
+        /* Estilos de la descripción */
+        .descripcion {
+            margin-top: 20px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+        .descripcion h3 {
+            margin-top: 0;
+        }
+        .precio {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e63946;
+        }
+    </style>
+</head>
+<body>
+
+    <section class="seccion-galeria">
+        <h2>Galería de Productos</h2>
+        <div>
+            <img id="imagenPrincipal" class="galeria-principal" src="imagenes/imagen1.png" alt="Teclado principal">
+        </div>
+        <div class="galeria-miniaturas">
+            <img class="miniatura" src="imagenes/imagen1.png" alt="Vista frontal">
+            <img class="miniatura" src="imagenes/imagen2.png" alt="Vista trasera">
+            <img class="miniatura" src="imagenes/imagen3.png" alt="Vista lateral">
+            <img class="miniatura" src="imagenes/imagen4.png" alt="Teclado iluminado">
+        </div>
+
+        <div class="descripcion">
+            <h3>LIYEUSVMHGOR - Teclado con Luz de Fondo para Lenovo Ideapad</h3>
+            <p><strong>Marca:</strong> LIYEUSVMHGOR</p>
+            <p><strong>Modelos Compatibles:</strong> Lenovo Ideapad Y400, Y400N, Y410P, Y430P</p>
+            <p><strong>Características:</strong></p>
+            <ul>
+                <li>Versión en inglés (EE. UU.)</li>
+                <li>Teclas retroiluminadas con LED blanco</li>
+                <li>Diseño ergonómico y durable</li>
+                <li>Instalación fácil como reemplazo original</li>
+            </ul>
+            <p class="precio">$543.83 MXN</p>
+            <p>12 pagos de $55.19 sin intereses</p>
+            <p><em>Envío gratis y devoluciones en 30 días.</em></p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section class="seccion-calificacion">
+        <h2>Califica el Producto</h2>
+        <div class="estrellas">
+            <img class="estrella" src="imagenes/estrella_vacia.png" data-rating="1" alt="1 estrella">
+            <img class="estrella" src="imagenes/estrella_vacia.png" data-rating="2" alt="2 estrellas">
+            <img class="estrella" src="imagenes/estrella_vacia.png" data-rating="3" alt="3 estrellas">
+            <img class="estrella" src="imagenes/estrella_vacia.png" data-rating="4" alt="4 estrellas">
+            <img class="estrella" src="imagenes/estrella_vacia.png" data-rating="5" alt="5 estrellas">
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Lógica de la Galería de Imágenes
+            const imagenPrincipal = document.getElementById('imagenPrincipal');
+            const miniaturas = document.querySelectorAll('.miniatura');
+
+            miniaturas.forEach(miniatura => {
+                miniatura.addEventListener('click', () => {
+                    const nuevaRuta = miniatura.getAttribute('src');
+                    imagenPrincipal.setAttribute('src', nuevaRuta);
+                    imagenPrincipal.setAttribute('alt', miniatura.getAttribute('alt'));
+                });
+            });
+
+            // Lógica de la Calificación con Estrellas
+            const estrellas = document.querySelectorAll('.estrella');
+            const estrellaRellenaSrc = "imagenes/estrella_rellena.png";
+            const estrellaVaciaSrc = "imagenes/estrella_vacia.png";
+
+            estrellas.forEach((estrella, index) => {
+                estrella.addEventListener('click', () => {
+                    const rating = parseInt(estrella.getAttribute('data-rating'));
+
+                    // Resetea todas las estrellas a vacías
+                    estrellas.forEach(s => {
+                        s.src = estrellaVaciaSrc;
+                    });
+
+                    // Rellena las estrellas hasta la que fue clicada
+                    for (let i = 0; i < rating; i++) {
+                        estrellas[i].src = estrellaRellenaSrc;
+                    }
+                    console.log(`Calificación seleccionada: ${rating} estrellas`);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
